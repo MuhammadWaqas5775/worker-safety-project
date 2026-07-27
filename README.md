@@ -1,102 +1,39 @@
-SecureWear — AI-Powered Worker Safety Detection System
+# SecureWear — AI-Powered Worker Safety Detection System
 
-Real-time detection of PPE (Personal Protective Equipment) violations on construction sites using YOLOv8 deep learning.
+SecureWear is a computer vision project designed to detect Personal Protective Equipment (PPE) compliance and violations on construction sites using a fine-tuned YOLOv8 model and a Python desktop application.
 
-🚧 The Problem
+## Features
+- **Real-time & Batch Image Detection:** Processes live video feeds or batch images to identify safety equipment compliance.
+- **Violation Alerting:** Flags missing PPE such as `NO-Hardhat`, `NO-Mask`, and `NO-Safety Vest`.
+- **Desktop Application:** Built using Python, Tkinter, and `ttkbootstrap` for a dark-themed GUI (`worker_safety_gui.py`).
+- **Fine-Tuned Object Detection:** Powered by a custom-trained YOLOv8 model (`best.pt`).
 
+## Detection Classes (10 Total)
+- **Safe / Compliant:** Hardhat, Mask, Safety Vest, Person, Machinery, Vehicle, Safety Cone
+- **Violations:** NO-Hardhat, NO-Mask, NO-Safety Vest
 
-Construction sites account for roughly 20% of all workplace fatalities worldwide, with PPE non-compliance as a leading cause.
-Human supervisors can't monitor every worker at once — fatigue and blind spots create dangerous gaps in coverage.
-By the time a violation is spotted manually, the damage may already be done.
+## Model & Performance Details
+- **Base Model:** YOLOv8m (Medium)
+- **Dataset Size:** 5,208 training, 228 validation, and 164 test images
+- **Training Setup:** 50 epochs on Google Colab (Tesla T4), image size 320x320
+- **mAP@50:** 89.78%
+- **Precision:** 92.45%
+- **Recall:** 75.28%
 
-
-SecureWear solves this with automatic, accurate, instant AI-powered detection.
-
-✅ The Solution
-
-An end-to-end AI safety monitoring platform with:
-
-
-Real-Time Detection — processes a live camera feed instantly
-Violation Alerts — flags NO-Hardhat, NO-Mask, NO-Safety Vest in real time
-Statistics Dashboard — tracks safe vs. violation counts live
-Image Batch Mode — process multiple images at once
-Desktop Application — built with Python + Tkinter + ttkbootstrap, dark-themed modern GUI
-
-
-🧠 AI Model — YOLOv8
-
-Uses YOLOv8 (You Only Look Once, 8th generation) for single-pass, real-time object detection:
-
-
-Backbone (CNN): feature extraction — edges → shapes → objects
-Regression: predicts bounding box coordinates (x, y, w, h)
-Classification: identifies the object class from 10 safety categories
-NMS (Non-Max Suppression): removes duplicate boxes, keeps the highest-confidence detection
+## Project Structure
+text
+├── app.py                  # Application entry point
+├── worker_safety_gui.py    # Desktop GUI implementation
+├── best.pt                 # Trained YOLOv8 weights
+├── test_images/            # Sample input images for testing
+└── output/                 # Detected output image results
 
 
-Model variant: yolov8m.pt (medium — balances speed and accuracy), pre-trained on COCO (80 classes) and fine-tuned on a custom construction safety dataset.
+## Getting Started
 
-🏷️ Detection Classes (10 total)
-
-Safe / PresentViolationContextHardhatNO-HardhatMachineryMaskNO-MaskVehicleSafety VestNO-Safety VestPersonSafety Cone
-
-📊 Dataset & Training
-
-Training images5,208Validation images228Test images164Object classes10Base modelYOLOv8m (pre-trained)Epochs50Image size320 × 320Batch size32Initial learning rate0.01Early stopping patience30Platform / GPUGoogle Colab — Tesla T4
-
-Data augmentation used: Mosaic (4-image combine), Mixup, Flip (horizontal), Scale, Translate, HSV color shift, Rotation, Copy-Paste.
-
-🎯 Model Performance
-
-MetricScoreMeaningmAP@5089.78%Mean Average Precision at IoU 0.5Precision92.45%Correct when an alarm is raised (few false alarms)Recall75.28%Real violations caught (~1 in 4 violations may currently be missed — an area for future improvement)
-
-⚖️ Why YOLOv8?
-
-ModelSpeedAccuracyReal-Time CapableFaster R-CNNSlowHigh✗ (two-stage: finds regions, then classifies — too slow for live monitoring)SSDMediumMedium~ (single-shot but less accurate than YOLO)ResNet/VGGMediumHigh✗ (classification only — no bounding boxes, can't locate the violation)YOLOv8FastHigh✓ Best balance of speed + accuracy, active community, easy to train
-
-🔁 Transfer Learning & Fine-Tuning
-
-
-Pre-trained model — yolov8m.pt, already knows 80 classes from COCO
-Fine-tuning — trained further on 5,208 construction safety images
-Our model — detects 10 PPE classes at 89%+ mAP accuracy
-
-
-Benefits: faster training (days → hours), less data needed (works with ~5K images), and higher accuracy by leveraging pre-trained knowledge.
-
-🛠️ Tech Stack
-
-
-Deep Learning: YOLOv8 (Ultralytics)
-Language: Python
-GUI: Tkinter + ttkbootstrap
-Training: Google Colab (Tesla T4 GPU)
-
-
-🚀 Getting Started
-
-bash# Clone the repo
-git clone https://github.com/<your-username>/<your-repo>.git
-cd <your-repo>
-
-# Create and activate a virtual environment
-python -m venv venv
-venv\Scripts\activate   # Windows
-# source venv/bin/activate  # macOS/Linux
-
-# Install dependencies
-pip install -r requirements.txt
-
-# Run the app
-python app.py
-
-📁 Project Structure
-
-worker_safety_project/
-├── app.py                  # Main application entry point
-├── output/
-│   └── worker_safety_gui.py
-├── requirements.txt
-└── README.md
-
+1. Ensure Python dependencies are installed (`ultralytics`, `opencv-python`, `ttkbootstrap`, `torch`, `pillow`).
+2. Run the desktop interface:
+   bash
+   python worker_safety_gui.py
+   
+3. Select test images from `test_images/` or run the detection workflow.
